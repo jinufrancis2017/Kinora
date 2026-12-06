@@ -1,0 +1,486 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+
+  <title>Privacy Policy — KINORA</title>
+  <meta name="description" content="Learn how KINORA collects, uses and protects your information.">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js" defer></script>
+  <script src="header.js" defer></script>
+  <script src="app.js" defer></script>
+
+  <style>
+    .privacy-page {
+      width: min(900px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 65px 0 90px;
+      color: var(--text, #f4f4f5);
+    }
+
+    .privacy-hero {
+      padding: 38px 30px;
+      margin-bottom: 28px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(255,59,157,.13), transparent 38%),
+        rgba(255,255,255,.035);
+    }
+
+    .privacy-eyebrow {
+      color: var(--accent, #ff3b9d);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin: 0 0 13px;
+    }
+
+    .privacy-hero h1 {
+      font-size: clamp(34px, 7vw, 54px);
+      line-height: 1.08;
+      letter-spacing: -1.8px;
+      margin: 0 0 14px;
+    }
+
+    .privacy-hero p {
+      color: var(--muted, #a1a1aa);
+      line-height: 1.7;
+      max-width: 650px;
+      margin: 0;
+    }
+
+    .privacy-updated {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 7px 12px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 30px;
+      color: var(--muted, #a1a1aa);
+      font-size: 12px;
+    }
+
+    .privacy-content {
+      display: grid;
+      gap: 14px;
+    }
+
+    .privacy-section {
+      padding: 25px 26px;
+      border: 1px solid rgba(255,255,255,.075);
+      border-radius: 17px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .privacy-section h2 {
+      font-size: 19px;
+      margin: 0 0 13px;
+      letter-spacing: -.3px;
+    }
+
+    .privacy-section p,
+    .privacy-section li {
+      color: var(--muted, #b0b0ba);
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    .privacy-section p {
+      margin: 0 0 12px;
+    }
+
+    .privacy-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .privacy-section ul {
+      padding-left: 21px;
+      margin: 10px 0 0;
+    }
+
+    .privacy-section li {
+      padding-left: 4px;
+      margin-bottom: 6px;
+    }
+
+    .privacy-section a {
+      color: var(--accent, #ff3b9d);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .privacy-section a:hover {
+      text-decoration: underline;
+    }
+
+    .privacy-note {
+      padding: 17px 19px;
+      border-left: 3px solid var(--accent, #ff3b9d);
+      border-radius: 8px;
+      background: rgba(255,255,255,.04);
+      color: var(--muted, #b0b0ba);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .privacy-footer {
+      margin-top: 35px;
+      padding-top: 25px;
+      border-top: 1px solid rgba(255,255,255,.09);
+      text-align: center;
+    }
+
+    .privacy-footer p {
+      color: var(--muted, #9999a3);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .privacy-footer a {
+      color: var(--accent, #ff3b9d);
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .privacy-page {
+        width: min(100% - 26px, 900px);
+        padding-top: 35px;
+      }
+
+      .privacy-hero {
+        padding: 28px 21px;
+        border-radius: 17px;
+      }
+
+      .privacy-section {
+        padding: 21px 19px;
+      }
+
+      .privacy-section h2 {
+        font-size: 17px;
+      }
+
+      .privacy-section p,
+      .privacy-section li {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="privacy-page">
+
+    <header class="privacy-hero">
+      <p class="privacy-eyebrow">KINORA · LEGAL</p>
+      <h1>Privacy Policy</h1>
+      <p>
+        Your privacy matters. This policy explains what information
+        KINORA collects, how it is used, and the choices available
+        to you when using our platform.
+      </p>
+      <span class="privacy-updated">Last updated: 6 December 2026</span>
+    </header>
+
+    <div class="privacy-content">
+
+      <section class="privacy-section">
+        <h2>1. Introduction</h2>
+        <p>
+          KINORA is a film and series encyclopedia where users can
+          discover productions, explore people involved in them,
+          create accounts, submit contributions and rate titles.
+        </p>
+        <p>
+          This Privacy Policy explains how information may be
+          collected, processed, stored and shared when you visit
+          or use KINORA.
+        </p>
+        <p>
+          By using the platform, you acknowledge this policy.
+          Where applicable law requires consent for a particular
+          use of information, we will seek that consent separately.
+        </p>
+      </section>
+
+      <section class="privacy-section">
+        <h2>2. Information We Collect</h2>
+        <p>Depending on how you use KINORA, we may collect:</p>
+        <ul>
+          <li><strong>Account information:</strong> email address, username and authentication-related information when you register or sign in.</li>
+          <li><strong>Profile information:</strong> information you choose to add to your KINORA profile.</li>
+          <li><strong>Ratings:</strong> ratings and other feedback you submit for films or series.</li>
+          <li><strong>Contributions:</strong> article submissions, film information, people information, edits and other content you provide.</li>
+          <li><strong>Moderation activity:</strong> contribution status, review decisions and related moderation records.</li>
+          <li><strong>Technical information:</strong> information that hosting, database or infrastructure providers may process, such as IP address, browser details, device information and server logs.</li>
+        </ul>
+        <p>
+          We aim to collect information relevant to operating and
+          improving the platform. The exact technical information
+          processed can depend on the services used to access KINORA.
+        </p>
+      </section>
+
+      <section class="privacy-section">
+        <h2>3. How We Use Information</h2>
+        <p>Information may be used to:</p>
+        <ul>
+          <li>Create and manage user accounts.</li>
+          <li>Authenticate users and maintain account security.</li>
+          <li>Display profiles, ratings and contributions.</li>
+          <li>Process article submissions and edit requests.</li>
+          <li>Operate moderation and review features.</li>
+          <li>Maintain, troubleshoot and improve KINORA.</li>
+          <li>Respond to support requests and privacy enquiries.</li>
+          <li>Protect the platform against misuse, spam and unauthorised activity.</li>
+          <li>Meet applicable legal obligations.</li>
+        </ul>
+      </section>
+
+      <section class="privacy-section">
+        <h2>4. Publicly Visible Information</h2>
+        <p>
+          Some information you submit may be visible to other
+          visitors. This can include your username, public profile
+          details, ratings and contributions.
+        </p>
+        <p>
+          Do not include private or sensitive information in public
+          profile fields, article submissions or other content
+          intended for publication.
+        </p>
+        <p>
+          Your email address is used for account-related purposes
+          and is not intended to be displayed publicly on your
+          KINORA profile.
+        </p>
+        <p>
+          Information that has already been made public may be
+          copied, indexed or shared by other people or external
+          services.
+        </p>
+      </section>
+
+      <section class="privacy-section">
+        <h2>5. Third-Party Services</h2>
+        <p>
+          KINORA relies on third-party services to operate certain
+          parts of the platform. These services may process
+          information as necessary to provide their services.
+        </p>
+        <ul>
+          <li>
+            <strong>Supabase:</strong> used for database services
+            and user authentication.
+            <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase Privacy Policy</a>.
+          </li>
+          <li>
+            <strong>GitHub Pages:</strong> used to host the KINORA
+            website. Hosting infrastructure may process technical
+            request information.
+            <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>.
+          </li>
+          <li>
+            <strong>Content delivery services:</strong> certain
+            website resources may be loaded from external content
+            delivery providers.
+          </li>
+        </ul>
+        <p>
+          Third-party services have their own privacy policies
+          and practices. We encourage you to review them.
+        </p>
+      </section>
+
+      <section class="privacy-section">
+        <h2>6. Cookies and Similar Technologies</h2>
+        <p>
+          KINORA and its service providers may use cookies,
+          browser storage or similar technologies where needed
+          for website functionality, authentication, security
+          or service operation.
+        </p>
+        <p>
+          Your browser may allow you to block or delete cookies.
+          Some features may not work correctly if essential
+          technologies are disabled.
+        </p>
+      </section>
+
+      <section class="privacy-section">
+        <h2>7. Advertising</h2>
+        <p>
+          KINORA currently does not display Google AdSense
+          advertisements. We may introduce third-party banner
+          advertising in the future.
+        </p>
+        <p>
+          If Google AdSense or another advertising provider is
+          introduced, that provider may use cookies or similar
+          technologies to display advertisements, measure
+          advertising performance or personalise ads, subject
+          to applicable settings and law.
+        </p>
+        <p>
+          Google's use of advertising cookies may allow Google
+          and its partners to serve ads based on visits to this
+          website or other websites.
+        </p>
+        <p>
+          If Google advertising is activated, users can review
+          Google's advertising controls at
+          <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>
+          and learn about opting out of certain third-party
+          personalised advertising at
+          <a href="https://www.aboutads.info/" target="_blank" rel="noopener noreferrer">AboutAds.info</a>.
+        </p>
+        <p>
+          We will update this policy when advertising services
+          are introduced and identify relevant advertising
+          providers as required.
+        </p>
+      </section>
+
+      <section class="privacy-section">
+        <h2>8. Data Security</h2>
+        <p>
+          We take reasonable steps to protect information
+          handled through KINORA. These may include access
+          controls, authentication systems and database
+          security policies.
+        </p>
+        <p>
+          However, no website, internet connection or storage
+          system can be guaranteed to be completely secure.
+          Users should keep their account credentials private
+          and notify us if they suspect unauthorised access.
+        </p>
+      </section>
+
+      <section class="privacy-section">
+        <h2>9. Data Retention</h2>
+        <p>
+          We retain information for as long as reasonably
+          necessary to operate KINORA, maintain accounts,
+          preserve contribution and moderation records,
+          resolve disputes, prevent abuse and meet legal
+          obligations.
+        </p>
+        <p>
+          Retention periods may differ depending on the type
+          of information and the reason it was collected.
+        </p>
+      </section>
+
+      <section class="privacy-section">
+        <h2>10. Your Choices and Privacy Requests</h2>
+        <p>
+          You may contact us to ask about personal information
+          associated with your account, request corrections
+          where appropriate, or ask about account deletion.
+        </p>
+        <p>
+          Some information may need to be retained where
+          required for security, moderation, legal or
+          operational reasons. Public contributions may also
+          need separate handling if they form part of the
+          encyclopedia.
+        </p>
+        <p>
+          We will review privacy requests and respond in
+          accordance with applicable law and our operational
+          capabilities.
+        </p>
+      </section>
+
+      <section class="privacy-section">
+        <h2>11. Children's Privacy</h2>
+        <p>
+          KINORA is not designed to knowingly collect personal
+          information from children in circumstances where
+          parental consent or other safeguards are required
+          by applicable law.
+        </p>
+        <p>
+          If you believe a child has provided personal
+          information inappropriately, please contact us
+          so that we can review the matter.
+        </p>
+      </section>
+
+      <section class="privacy-section">
+        <h2>12. External Links</h2>
+        <p>
+          KINORA may contain links to external websites,
+          services or resources. We do not control the
+          privacy practices or content of those websites.
+        </p>
+        <p>
+          Please review the privacy policies of external
+          websites before providing them with personal
+          information.
+        </p>
+      </section>
+
+      <section class="privacy-section">
+        <h2>13. Changes to This Policy</h2>
+        <p>
+          We may update this Privacy Policy when KINORA's
+          features, services, data practices or legal
+          requirements change.
+        </p>
+        <p>
+          The updated version will be published on this page
+          with a revised update date. Continued use of KINORA
+          after an update is subject to the revised policy,
+          where permitted by applicable law.
+        </p>
+      </section>
+
+      <section class="privacy-section">
+        <h2>14. Contact KINORA</h2>
+        <p>
+          For privacy questions, account-related requests
+          or concerns about information handled by KINORA,
+          contact us using the official email address below.
+        </p>
+        <p>
+          <strong>Website:</strong>
+          <a href="https://jinufrancis2017.github.io/Kinora/">
+            https://jinufrancis2017.github.io/Kinora/
+          </a>
+        </p>
+      </section>
+
+    </div>
+
+    <div class="privacy-note" style="margin-top:20px">
+      This page describes KINORA's intended privacy practices.
+      It should be reviewed and updated to match the actual
+      services, database settings, advertising integrations
+      and legal requirements before public launch.
+    </div>
+
+    <footer class="privacy-footer">
+      <a href="index.html" class="logo">KINORA<span>.</span></a>
+      <p>Every film has a story. Every person has a credit.</p>
+      <p>
+        <a href="index.html">Home</a>
+        ·
+        <a href="privacy.html">Privacy Policy</a>
+      </p>
+      <p>© 2026 KINORA. All rights reserved.</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>
