@@ -1,0 +1,580 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+
+  <title>Terms of Service — KINORA</title>
+  <meta name="description" content="Read the terms and conditions for using KINORA.">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js" defer></script>
+  <script src="header.js" defer></script>
+  <script src="app.js" defer></script>
+
+  <style>
+    .terms-page {
+      width: min(900px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 65px 0 90px;
+      color: var(--text, #f4f4f5);
+    }
+
+    .terms-hero {
+      padding: 38px 30px;
+      margin-bottom: 28px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(255,59,157,.13), transparent 38%),
+        rgba(255,255,255,.035);
+    }
+
+    .terms-eyebrow {
+      color: var(--accent, #ff3b9d);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin: 0 0 13px;
+    }
+
+    .terms-hero h1 {
+      font-size: clamp(34px, 7vw, 54px);
+      line-height: 1.08;
+      letter-spacing: -1.8px;
+      margin: 0 0 14px;
+    }
+
+    .terms-hero p {
+      color: var(--muted, #a1a1aa);
+      line-height: 1.7;
+      max-width: 650px;
+      margin: 0;
+    }
+
+    .terms-updated {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 7px 12px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 30px;
+      color: var(--muted, #a1a1aa);
+      font-size: 12px;
+    }
+
+    .terms-content {
+      display: grid;
+      gap: 14px;
+    }
+
+    .terms-section {
+      padding: 25px 26px;
+      border: 1px solid rgba(255,255,255,.075);
+      border-radius: 17px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .terms-section h2 {
+      font-size: 19px;
+      margin: 0 0 13px;
+      letter-spacing: -.3px;
+    }
+
+    .terms-section p,
+    .terms-section li {
+      color: var(--muted, #b0b0ba);
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    .terms-section p {
+      margin: 0 0 12px;
+    }
+
+    .terms-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .terms-section ul {
+      padding-left: 21px;
+      margin: 10px 0 0;
+    }
+
+    .terms-section li {
+      padding-left: 4px;
+      margin-bottom: 6px;
+    }
+
+    .terms-section a {
+      color: var(--accent, #ff3b9d);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .terms-section a:hover {
+      text-decoration: underline;
+    }
+
+    .terms-note {
+      padding: 17px 19px;
+      border-left: 3px solid var(--accent, #ff3b9d);
+      border-radius: 8px;
+      background: rgba(255,255,255,.04);
+      color: var(--muted, #b0b0ba);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .terms-footer {
+      margin-top: 35px;
+      padding-top: 25px;
+      border-top: 1px solid rgba(255,255,255,.09);
+      text-align: center;
+    }
+
+    .terms-footer p {
+      color: var(--muted, #9999a3);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .terms-footer a {
+      color: var(--accent, #ff3b9d);
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .terms-page {
+        width: min(100% - 26px, 900px);
+        padding-top: 35px;
+      }
+
+      .terms-hero {
+        padding: 28px 21px;
+        border-radius: 17px;
+      }
+
+      .terms-section {
+        padding: 21px 19px;
+      }
+
+      .terms-section h2 {
+        font-size: 17px;
+      }
+
+      .terms-section p,
+      .terms-section li {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="terms-page">
+
+    <header class="terms-hero">
+      <p class="terms-eyebrow">KINORA · LEGAL</p>
+      <h1>Terms of Service</h1>
+      <p>
+        These terms explain the rules and conditions that apply
+        when accessing and using KINORA. Please read them before
+        creating an account or contributing to the platform.
+      </p>
+      <span class="terms-updated">Last updated: 6 December 2026</span>
+    </header>
+
+    <div class="terms-content">
+
+      <section class="terms-section">
+        <h2>1. About KINORA</h2>
+        <p>
+          KINORA is a film and series encyclopedia designed to
+          help people discover productions and explore the
+          actors, directors, writers, technicians and other
+          people involved in them.
+        </p>
+        <p>
+          The platform allows users to explore published
+          information, create accounts, submit contributions,
+          suggest edits and rate productions.
+        </p>
+        <p>
+          In these terms, "KINORA", "we", "our" and "us" refer
+          to the KINORA platform and its operators. "You" and
+          "user" refer to anyone accessing or using the service.
+        </p>
+      </section>
+
+      <section class="terms-section">
+        <h2>2. Acceptance of These Terms</h2>
+        <p>
+          By accessing or using KINORA, you agree to these
+          Terms of Service and our Privacy Policy.
+        </p>
+        <p>
+          If you do not agree with these terms, please do
+          not use the platform.
+        </p>
+        <p>
+          We may update these terms from time to time.
+          Continued use of KINORA after updated terms are
+          published means that the updated terms apply,
+          subject to applicable law.
+        </p>
+      </section>
+
+      <section class="terms-section">
+        <h2>3. User Accounts</h2>
+        <p>
+          Certain KINORA features require an account.
+          When creating or using an account, you agree to:
+        </p>
+        <ul>
+          <li>Provide information that is accurate to the best of your knowledge.</li>
+          <li>Keep your login credentials confidential.</li>
+          <li>Take responsibility for activity carried out through your account.</li>
+          <li>Notify us if you suspect unauthorised access to your account.</li>
+          <li>Not create accounts for impersonation, deception or abuse.</li>
+        </ul>
+        <p>
+          We may restrict or suspend accounts involved in
+          violations of these terms or activities that
+          threaten the security or operation of KINORA.
+        </p>
+      </section>
+
+      <section class="terms-section">
+        <h2>4. User Contributions</h2>
+        <p>
+          Users may be able to submit information about films,
+          series, people, cast, crew, studios, soundtracks
+          and other production-related details.
+        </p>
+        <p>
+          By submitting content, you confirm that:
+        </p>
+        <ul>
+          <li>The information is accurate to the best of your knowledge.</li>
+          <li>You have the necessary rights or permissions to submit any material you provide.</li>
+          <li>Your contribution does not knowingly violate another person's rights.</li>
+          <li>Your contribution does not contain unlawful, misleading or abusive material.</li>
+          <li>You will not deliberately submit fabricated credits or false information.</li>
+        </ul>
+        <p>
+          KINORA may review, edit, reject, remove or restrict
+          contributions in accordance with these terms and
+          applicable law.
+        </p>
+      </section>
+
+      <section class="terms-section">
+        <h2>5. Editing and Moderation</h2>
+        <p>
+          KINORA uses a moderation process to review certain
+          submissions and changes to published information.
+        </p>
+        <ul>
+          <li>New article submissions may require approval before publication.</li>
+          <li>Changes to existing film and people pages may be sent for review.</li>
+          <li>Moderators and administrators may approve or reject proposed changes.</li>
+          <li>Administrators may make direct changes where platform permissions allow.</li>
+          <li>Submitted edits are not guaranteed to be accepted or published.</li>
+        </ul>
+        <p>
+          Moderation decisions may consider accuracy, relevance,
+          sourcing, formatting, community standards and legal
+          requirements.
+        </p>
+        <p>
+          KINORA does not guarantee that every submission will
+          be reviewed within a particular timeframe.
+        </p>
+      </section>
+
+      <section class="terms-section">
+        <h2>6. Ratings and Reviews</h2>
+        <p>
+          KINORA may allow users to rate films and series.
+          Ratings represent individual user opinions and
+          experiences.
+        </p>
+        <p>
+          You agree not to manipulate ratings through fake
+          accounts, automated activity, coordinated abuse
+          or other deceptive methods.
+        </p>
+        <p>
+          KINORA may remove or restrict ratings that appear
+          fraudulent, abusive or inconsistent with these terms.
+        </p>
+      </section>
+
+      <section class="terms-section">
+        <h2>7. Prohibited Activities</h2>
+        <p>
+          You must not use KINORA to:
+        </p>
+        <ul>
+          <li>Break applicable laws or regulations.</li>
+          <li>Upload or publish content that infringes copyright, trademarks, privacy or other rights.</li>
+          <li>Impersonate another person, organisation or public figure.</li>
+          <li>Submit knowingly false, fraudulent or misleading information.</li>
+          <li>Harass, threaten, abuse or discriminate against others.</li>
+          <li>Publish private personal information without proper authorisation.</li>
+          <li>Upload malware, malicious code or harmful files.</li>
+          <li>Spam users or manipulate ratings, views or platform activity.</li>
+          <li>Attempt to bypass authentication, moderation or security controls.</li>
+          <li>Scrape, copy or extract platform information in ways that violate applicable law or these terms.</li>
+          <li>Interfere with the availability, security or normal operation of KINORA.</li>
+        </ul>
+        <p>
+          We may investigate suspected violations and take
+          appropriate action.
+        </p>
+      </section>
+
+      <section class="terms-section">
+        <h2>8. Copyright and Intellectual Property</h2>
+        <p>
+          Users retain ownership of content they own and
+          submit to KINORA.
+        </p>
+        <p>
+          By submitting content, you grant KINORA a
+          non-exclusive, worldwide, royalty-free licence
+          to host, store, reproduce, format, display and
+          distribute that content as reasonably necessary
+          to operate, maintain and promote the platform.
+        </p>
+        <p>
+          This licence does not transfer ownership of your
+          original work to KINORA. It continues only as
+          necessary for the purposes described above and
+          subject to applicable law.
+        </p>
+        <p>
+          Film titles, photographs, posters, logos, artwork,
+          trademarks and other third-party materials may
+          belong to their respective owners. Their appearance
+          on KINORA does not mean that KINORA owns or is
+          affiliated with those rights holders.
+        </p>
+        <p>
+          You must not submit material unless you have the
+          necessary rights or a lawful basis to do so.
+        </p>
+      </section>
+
+      <section class="terms-section">
+        <h2>9. Copyright or Rights Complaints</h2>
+        <p>
+          If you believe that content on KINORA infringes
+          your copyright, trademark, privacy or other
+          legal rights, contact us with sufficient details
+          to identify the material and explain your concern.
+        </p>
+        <p>
+          Where appropriate, we may review the complaint,
+          request additional information, restrict access
+          to the material or take other action required
+          by applicable law.
+        </p>
+        <p>
+          Submitting a complaint does not guarantee removal.
+          We may contact the person who submitted the
+          material where appropriate.
+        </p>
+      </section>
+
+      <section class="terms-section">
+        <h2>10. Accuracy of Information</h2>
+        <p>
+          KINORA is intended to provide information about
+          films, series and the people involved in their
+          production.
+        </p>
+        <p>
+          Information may be submitted by users and may
+          contain mistakes, omissions or outdated details.
+          We do not guarantee that every article, credit,
+          photograph, rating or other entry is complete,
+          accurate or current.
+        </p>
+        <p>
+          Users are encouraged to submit reliable sources
+          and report incorrect information.
+        </p>
+      </section>
+
+      <section class="terms-section">
+        <h2>11. Platform Availability</h2>
+        <p>
+          We aim to keep KINORA accessible and functioning,
+          but we do not guarantee uninterrupted availability.
+        </p>
+        <p>
+          Features may be changed, suspended, limited or
+          discontinued for maintenance, security, technical,
+          operational or other reasons.
+        </p>
+        <p>
+          We may temporarily restrict access to parts of
+          the platform when necessary.
+        </p>
+      </section>
+
+      <section class="terms-section">
+        <h2>12. Third-Party Services and Links</h2>
+        <p>
+          KINORA may rely on external services for hosting,
+          authentication, database functionality and other
+          technical operations.
+        </p>
+        <p>
+          The platform may also contain links to third-party
+          websites. We are not responsible for the content,
+          availability or policies of external services
+          that we do not control.
+        </p>
+      </section>
+
+      <section class="terms-section">
+        <h2>13. Account Suspension and Termination</h2>
+        <p>
+          We may restrict, suspend or terminate access to
+          an account if we reasonably believe that:
+        </p>
+        <ul>
+          <li>The account has violated these terms.</li>
+          <li>The account is being used for fraud, abuse or unlawful activity.</li>
+          <li>The account threatens platform security or other users.</li>
+          <li>Restriction is necessary to comply with applicable law or a valid legal direction.</li>
+        </ul>
+        <p>
+          Where appropriate and legally permitted, we may
+          provide an explanation or an opportunity to
+          address the issue.
+        </p>
+        <p>
+          You may stop using KINORA at any time. For
+          account-related or deletion requests, contact us.
+        </p>
+      </section>
+
+      <section class="terms-section">
+        <h2>14. Disclaimer</h2>
+        <p>
+          KINORA is provided on an "as available" basis.
+          To the extent permitted by applicable law, we
+          make no guarantee that the platform will always
+          be error-free, uninterrupted, secure or suitable
+          for every purpose.
+        </p>
+        <p>
+          KINORA is an independent information platform.
+          Unless expressly stated otherwise, it is not
+          affiliated with film studios, production houses,
+          streaming services, distributors, actors or
+          other entertainment organisations.
+        </p>
+      </section>
+
+      <section class="terms-section">
+        <h2>15. Limitation of Liability</h2>
+        <p>
+          To the extent permitted by applicable law,
+          KINORA and its operators will not be liable
+          for indirect, incidental or consequential
+          losses arising from the use of, or inability
+          to use, the platform.
+        </p>
+        <p>
+          Nothing in these terms excludes or limits
+          liability that cannot legally be excluded
+          or limited under applicable law.
+        </p>
+      </section>
+
+      <section class="terms-section">
+        <h2>16. Privacy</h2>
+        <p>
+          Your use of KINORA is also subject to our
+          Privacy Policy, which explains how information
+          is handled through the platform.
+        </p>
+        <p>
+          Read the
+          <a href="privacy.html">KINORA Privacy Policy</a>
+          for more information.
+        </p>
+      </section>
+
+      <section class="terms-section">
+        <h2>17. Governing Law</h2>
+        <p>
+          These terms are intended to be governed by the
+          laws of India, subject to applicable mandatory
+          legal protections and the jurisdiction of
+          competent courts.
+        </p>
+        <p>
+          Any dispute relating to the use of KINORA will
+          be handled in accordance with applicable law.
+        </p>
+      </section>
+
+      <section class="terms-section">
+        <h2>18. Contact KINORA</h2>
+        <p>
+          For questions about these terms, account issues,
+          content complaints or intellectual property
+          concerns, contact KINORA using the official
+          contact address below.
+        </p>
+        <p>
+          <strong>Email:</strong>
+          <a href="mailto:REPLACE_WITH_YOUR_EMAIL">
+            REPLACE_WITH_YOUR_EMAIL
+          </a>
+        </p>
+        <p>
+          <strong>Website:</strong>
+          <a href="https://jinufrancis2017.github.io/Kinora/">
+            https://jinufrancis2017.github.io/Kinora/
+          </a>
+        </p>
+      </section>
+
+    </div>
+
+    <div class="terms-note" style="margin-top:20px">
+      These Terms of Service are a general draft for KINORA.
+      They should be reviewed against the platform's actual
+      features, legal responsibilities and operating structure
+      before being treated as final legal terms.
+    </div>
+
+    <footer class="terms-footer">
+      <a href="index.html" class="logo">KINORA<span>.</span></a>
+      <p>Every film has a story. Every person has a credit.</p>
+      <p>
+        <a href="index.html">Home</a>
+        ·
+        <a href="privacy.html">Privacy Policy</a>
+        ·
+        <a href="terms.html">Terms of Service</a>
+      </p>
+      <p>© 2026 KINORA. All rights reserved.</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>
