@@ -283,10 +283,9 @@ button{font:inherit;cursor:pointer}
 .film-error{color:#ff8997}
 .film-footer{color:var(--film-muted);font-size:11px;text-align:center;padding:35px 10px 0}
 
-
 /* Full cast / crew popup */
 .people-modal-backdrop{
-  display:none;position:fixed;inset:0;z-index:50;
+  display:none;position:fixed;inset:var(--kinora-header-bottom,0px) 0 0;z-index:50;
   align-items:center;justify-content:center;padding:18px;
   background:rgba(0,0,0,.78);backdrop-filter:blur(9px);
   -webkit-backdrop-filter:blur(9px)
@@ -354,11 +353,18 @@ button{font:inherit;cursor:pointer}
   gap:7px;flex-wrap:wrap;margin-left:auto
 }
 @media(max-width:650px){
-  .people-modal-backdrop{padding:0;align-items:stretch}
+  .people-modal-backdrop{
+    padding:14px;
+    align-items:center;
+    justify-content:center;
+  }
   .people-modal{
-    width:100%;height:100%;max-height:100%;border-radius:0;
-    border:0;padding-top:env(safe-area-inset-top);
-    padding-bottom:env(safe-area-inset-bottom)
+    width:100%;
+    height:auto;
+    max-height:calc(100dvh - var(--kinora-header-bottom, 0px) - 28px);
+    min-height:0;
+    border-radius:18px;
+    border:1px solid var(--film-border);
   }
   .people-modal-header{padding:16px}
   .people-modal-list{padding:11px 12px 20px}
@@ -398,7 +404,6 @@ button{font:inherit;cursor:pointer}
 
   <footer class="film-footer">KINORA — The Film &amp; Series Encyclopedia</footer>
 </main>
-
 
 <div class="people-modal-backdrop" id="peopleModalBackdrop" aria-hidden="true">
   <section class="people-modal" role="dialog" aria-modal="true" aria-labelledby="peopleModalTitle">
@@ -672,7 +677,6 @@ button{font:inherit;cursor:pointer}
     `;
   }
 
-
   function renderPeopleModal(items,type){
     const isCast=type==="cast";
     const title=isCast?"Full cast":"Full crew";
@@ -713,6 +717,14 @@ button{font:inherit;cursor:pointer}
     const items=type==="cast"?list(currentFilm.cast):list(currentFilm.crew);
     renderPeopleModal(items,type);
     const backdrop=$("peopleModalBackdrop");
+
+    // Keep the popup below the shared sticky KINORA header so its close button
+    // is never hidden behind the navigation bar on mobile.
+    const siteHeader=document.querySelector(".navbar");
+    const headerBottom=siteHeader
+      ? Math.max(0,siteHeader.getBoundingClientRect().bottom)
+      : 0;
+    backdrop.style.setProperty("--kinora-header-bottom",headerBottom+"px");
     backdrop.classList.add("open");
     backdrop.setAttribute("aria-hidden","false");
     document.body.style.overflow="hidden";
@@ -1089,8 +1101,8 @@ button{font:inherit;cursor:pointer}
           <h2>Cast</h2>
           <span class="film-person-role">${cast.length} entries</span>
           <div class="film-section-actions">
-            <button class="film-see-all-button" data-open-people="cast" type="button">See full cast</button>
             <button class="film-edit-button" data-edit="cast" type="button">Suggest edit</button>
+            <button class="film-see-all-button" data-open-people="cast" type="button">See full cast</button>
           </div>
         </div>
         ${renderPeople(cast,"Cast")}
@@ -1101,8 +1113,8 @@ button{font:inherit;cursor:pointer}
           <h2>Crew</h2>
           <span class="film-person-role">${crew.length} entries</span>
           <div class="film-section-actions">
-            <button class="film-see-all-button" data-open-people="crew" type="button">See full crew</button>
             <button class="film-edit-button" data-edit="crew" type="button">Suggest edit</button>
+            <button class="film-see-all-button" data-open-people="crew" type="button">See full crew</button>
           </div>
         </div>
         ${renderPeople(crew,"Crew")}
