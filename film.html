@@ -1028,7 +1028,7 @@ button{font:inherit;cursor:pointer}
 
   function switchTab(tabName){
     // Personal film actions are stored locally and do not change the database.
-    const localFilmKey="kinora_film_"+article.id+"_";
+    const localFilmKey="kinora_film_"+currentArticle.id+"_";
     function readFilmFlag(name){
       try{return localStorage.getItem(localFilmKey+name)==="1";}catch(error){return false;}
     }
