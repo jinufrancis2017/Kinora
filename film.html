@@ -52,43 +52,96 @@ button{font:inherit;cursor:pointer}
 .film-main{width:min(1150px,100%);margin:auto;padding:25px 20px 70px}
 .film-breadcrumb{color:var(--film-muted);font-size:12px;margin-bottom:22px}
 .film-breadcrumb a{color:var(--film-muted);text-decoration:none}
-.film-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:20px}
-.film-heading h1{font-size:clamp(25px,5vw,37px);line-height:1.15;margin:0;overflow-wrap:anywhere;letter-spacing:-.7px}
-.film-year{color:var(--film-muted);font-size:14px;margin-top:7px}
+
+/* Cinematic film header */
+.film-heading{display:none}
+.film-hero{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;
+  justify-content:flex-end;min-height:680px;margin:0 -20px 0;
+  padding:320px 24px 26px;overflow:hidden;
+  background:#17191f;border:0;border-radius:0 0 22px 22px;
+  box-shadow:0 22px 55px rgba(0,0,0,.28)
+}
+.film-hero-backdrop{
+  position:absolute;z-index:-2;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 24%;
+  filter:saturate(.82)
+}
+.film-hero-placeholder{
+  position:absolute;z-index:-2;inset:0;
+  background:radial-gradient(ellipse at 50% 25%,#454957,#17191f 70%)
+}
+.film-hero-shade{
+  position:absolute;z-index:-1;inset:0;
+  background:linear-gradient(180deg,rgba(7,8,12,.05) 0%,rgba(7,8,12,.12) 28%,rgba(7,8,12,.78) 58%,#11131a 100%)
+}
+.film-hero-topline{
+  position:absolute;top:18px;left:20px;right:20px;
+  display:flex;justify-content:flex-end;align-items:center;z-index:2
+}
 .film-info-button{
-  width:39px;height:39px;flex-shrink:0;border-radius:50%;
-  border:1px solid var(--film-border);
-  background:rgba(255,255,255,.055);color:var(--film-text);font-size:21px;
+  width:42px;height:42px;flex-shrink:0;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(20,22,28,.52);backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);color:#fff;font-size:22px;
   transition:.2s
 }
 .film-info-button:hover{background:var(--film-glow);border-color:var(--film-accent)}
-
-.film-hero{
-  display:grid;grid-template-columns:230px minmax(0,1fr);gap:27px;
-  align-items:start;padding:20px;
-  background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.018));
-  border:1px solid var(--film-border);border-radius:18px;
-  box-shadow:0 18px 55px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.045);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)
+.film-hero-content{width:min(900px,100%);margin:0 auto}
+.film-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin:0 0 9px}
+.film-heading h1{
+  font-size:clamp(32px,7vw,54px);line-height:1.06;margin:0;
+  overflow-wrap:anywhere;letter-spacing:-1.2px;font-weight:850;
+  text-shadow:0 3px 20px rgba(0,0,0,.35)
 }
-.film-poster{
-  width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px;
-  background:#202633;border:1px solid var(--film-border);
-  box-shadow:0 12px 30px rgba(0,0,0,.28)
+.film-year{color:#d3d6df;font-size:14px;margin-top:7px}
+.film-genre-line{color:#e5e7ed;font-size:14px;margin:12px 0 8px}
+.film-meta-line{display:flex;align-items:center;flex-wrap:wrap;gap:9px;
+  color:#d1d4dc;font-size:14px;margin:0 0 20px}
+.film-meta-dot{opacity:.65}
+.film-certification{
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.42);border-radius:8px;
+  min-width:34px;padding:3px 8px;font-size:11px;font-weight:700
 }
-.film-poster-placeholder{
-  aspect-ratio:2/3;display:grid;place-items:center;
-  background:linear-gradient(145deg,#202633,#141923);
-  border-radius:12px;color:var(--film-muted);text-align:center;padding:15px
+.film-rating-strip{
+  display:flex;align-items:center;gap:20px;overflow-x:auto;
+  padding:5px 0 18px;margin-bottom:2px;scrollbar-width:none
 }
-.film-facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:17px}
-.film-chip{
-  background:rgba(255,255,255,.055);color:#c7cede;
-  border:1px solid var(--film-border);padding:6px 10px;
-  border-radius:20px;font-size:11px
+.film-rating-strip::-webkit-scrollbar{display:none}
+.film-rating-item{display:flex;align-items:center;gap:7px;white-space:nowrap;color:#f1f2f5}
+.film-rating-icon{font-size:22px}
+.film-rating-value{font-size:19px;font-weight:800}
+.film-rating-label{font-size:12px;color:#b9bfcb}
+.film-actions-row{display:flex;align-items:center;gap:10px;margin:4px 0 24px}
+.film-round-action{
+  width:58px;height:58px;flex:0 0 58px;border-radius:50%;
+  display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.13);color:#fff;font-size:23px;
+  box-shadow:0 5px 18px rgba(0,0,0,.18);transition:.2s
 }
-.film-plot-title{font-size:15px;margin:0 0 9px}
-.film-plot{color:#c5ccd8;font-size:14px;line-height:1.8;white-space:pre-wrap}
+.film-round-action.active{background:var(--film-glow);border-color:var(--film-accent);color:#fff}
+.film-watched-action{
+  min-width:0;flex:1;min-height:58px;border-radius:32px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.13);
+  color:#fff;font-size:15px;font-weight:750;box-shadow:0 5px 18px rgba(0,0,0,.18)
+}
+.film-watched-action.active{background:rgba(68,160,112,.24);border-color:rgba(110,220,160,.55)}
+.film-action-hint{font-size:10px;color:#aeb5c3;margin:-15px 0 19px}
+.film-plot-wrap{max-width:900px}
+.film-plot-title{display:none}
+.film-plot{
+  color:#e0e2e8;font-size:16px;line-height:1.65;white-space:pre-wrap;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;
+  overflow:hidden
+}
+.film-plot.expanded{display:block;overflow:visible}
+.film-show-more{
+  border:0;background:none;color:#fff;font-weight:750;font-size:14px;
+  padding:8px 0 0;cursor:pointer
+}
+.film-show-more[hidden]{display:none}
 
 .film-section{margin-top:30px}
 .film-section-heading{
@@ -285,7 +338,7 @@ button{font:inherit;cursor:pointer}
 
 /* Full cast / crew popup */
 .people-modal-backdrop{
-  display:none;position:fixed;inset:var(--kinora-header-bottom,0px) 0 0;z-index:50;
+  display:none;position:fixed;inset:0;z-index:50;
   align-items:center;justify-content:center;padding:18px;
   background:rgba(0,0,0,.78);backdrop-filter:blur(9px);
   -webkit-backdrop-filter:blur(9px)
@@ -353,18 +406,11 @@ button{font:inherit;cursor:pointer}
   gap:7px;flex-wrap:wrap;margin-left:auto
 }
 @media(max-width:650px){
-  .people-modal-backdrop{
-    padding:14px;
-    align-items:center;
-    justify-content:center;
-  }
+  .people-modal-backdrop{padding:0;align-items:stretch}
   .people-modal{
-    width:100%;
-    height:auto;
-    max-height:calc(100dvh - var(--kinora-header-bottom, 0px) - 28px);
-    min-height:0;
-    border-radius:18px;
-    border:1px solid var(--film-border);
+    width:100%;height:100%;max-height:100%;border-radius:0;
+    border:0;padding-top:env(safe-area-inset-top);
+    padding-bottom:env(safe-area-inset-bottom)
   }
   .people-modal-header{padding:16px}
   .people-modal-list{padding:11px 12px 20px}
@@ -378,14 +424,18 @@ button{font:inherit;cursor:pointer}
   .film-nav{gap:11px}
   .film-nav a{font-size:12px}
   .film-main{padding:20px 13px 50px}
-  .film-hero{grid-template-columns:115px minmax(0,1fr);gap:15px;padding:13px}
+  .film-hero{min-height:650px;margin:0 -13px;padding:300px 17px 23px;border-radius:0 0 18px 18px}
+  .film-actions-row{gap:8px}
+  .film-round-action{width:52px;height:52px;flex-basis:52px}
+  .film-watched-action{min-height:52px;font-size:14px}
+  .film-plot{font-size:15px}
+  .film-rating-strip{gap:17px}
   .film-person-card{flex-basis:120px}
   .film-person-photo,.film-person-placeholder{height:145px}
   .film-data-row{padding:13px}
 }
 @media(max-width:380px){
-  .film-hero{grid-template-columns:1fr}
-  .film-poster,.film-poster-placeholder{width:min(190px,100%);margin:auto}
+  .film-hero{min-height:610px;padding-top:275px}
   .soundtrack-credit-label{flex-basis:90px}
 }
 </style>
@@ -717,14 +767,6 @@ button{font:inherit;cursor:pointer}
     const items=type==="cast"?list(currentFilm.cast):list(currentFilm.crew);
     renderPeopleModal(items,type);
     const backdrop=$("peopleModalBackdrop");
-
-    // Keep the popup below the shared sticky KINORA header so its close button
-    // is never hidden behind the navigation bar on mobile.
-    const siteHeader=document.querySelector(".navbar");
-    const headerBottom=siteHeader
-      ? Math.max(0,siteHeader.getBoundingClientRect().bottom)
-      : 0;
-    backdrop.style.setProperty("--kinora-header-bottom",headerBottom+"px");
     backdrop.classList.add("open");
     backdrop.setAttribute("aria-hidden","false");
     document.body.style.overflow="hidden";
@@ -985,6 +1027,55 @@ button{font:inherit;cursor:pointer}
   }
 
   function switchTab(tabName){
+    // Personal film actions are stored locally and do not change the database.
+    const localFilmKey="kinora_film_"+article.id+"_";
+    function readFilmFlag(name){
+      try{return localStorage.getItem(localFilmKey+name)==="1";}catch(error){return false;}
+    }
+    function writeFilmFlag(name,value){
+      try{localStorage.setItem(localFilmKey+name,value?"1":"0");}catch(error){
+        const hint=$("filmActionHint");
+        if(hint) hint.textContent="Your browser does not allow local saving for this page.";
+      }
+    }
+    const watchlistButton=$("filmWatchlistButton");
+    const bookmarkButton=$("filmBookmarkButton");
+    const watchedButton=$("filmWatchedButton");
+    const watchedLabel=$("filmWatchedLabel");
+    function syncFilmActions(){
+      const inWatchlist=readFilmFlag("watchlist");
+      const bookmarked=readFilmFlag("bookmark");
+      const watched=readFilmFlag("watched");
+      watchlistButton.classList.toggle("active",inWatchlist);
+      watchlistButton.textContent=inWatchlist?"✓":"☷";
+      watchlistButton.setAttribute("aria-label",inWatchlist?"Remove from watchlist":"Add to watchlist");
+      bookmarkButton.classList.toggle("active",bookmarked);
+      bookmarkButton.textContent=bookmarked?"★":"♧";
+      bookmarkButton.setAttribute("aria-label",bookmarked?"Remove saved film":"Save film");
+      watchedButton.classList.toggle("active",watched);
+      watchedLabel.textContent=watched?"Watched":"Mark as watched";
+    }
+    watchlistButton.addEventListener("click",()=>{
+      writeFilmFlag("watchlist",!readFilmFlag("watchlist"));syncFilmActions();
+    });
+    bookmarkButton.addEventListener("click",()=>{
+      writeFilmFlag("bookmark",!readFilmFlag("bookmark"));syncFilmActions();
+    });
+    watchedButton.addEventListener("click",()=>{
+      writeFilmFlag("watched",!readFilmFlag("watched"));syncFilmActions();
+    });
+    syncFilmActions();
+
+    const plotText=$("filmPlotText");
+    const showMore=$("filmShowMore");
+    if(plotText && plotText.scrollHeight>plotText.clientHeight+3){
+      showMore.hidden=false;
+      showMore.addEventListener("click",()=>{
+        const expanded=plotText.classList.toggle("expanded");
+        showMore.textContent=expanded?"Show less":"Show more";
+      });
+    }
+
     document.querySelectorAll(".film-tab").forEach(button=>{
       const active=button.dataset.tab===tabName;
       button.classList.toggle("active",active);
@@ -1065,30 +1156,41 @@ button{font:inherit;cursor:pointer}
     const pageSize=new TextEncoder().encode(JSON.stringify(article)).length;
 
     host.innerHTML=`
-
-      <div class="film-heading">
-        <div>
-          <h1>${esc(title)}</h1>
-          <div class="film-year">${year?esc(year):"Year unavailable"}</div>
-        </div>
-        <button class="film-info-button" id="openInfo" type="button" aria-label="Page information">⋯</button>
-      </div>
-
       <section class="film-hero">
-        <div>
-          ${poster
-            ? `<img class="film-poster" src="${esc(poster)}" alt="${esc(title)} poster">`
-            : `<div class="film-poster-placeholder">No poster available</div>`}
+        ${poster
+          ? `<img class="film-hero-backdrop" src="${esc(poster)}" alt="${esc(title)} artwork">`
+          : `<div class="film-hero-placeholder"></div>`}
+        <div class="film-hero-shade"></div>
+        <div class="film-hero-topline">
+          <button class="film-info-button" id="openInfo" type="button" aria-label="Page information">⋯</button>
         </div>
-
-        <div>
-          <div class="film-facts">
-            ${film.genre?`<span class="film-chip">${esc(film.genre)}</span>`:""}
-            ${film.language?`<span class="film-chip">${esc(film.language)}</span>`:""}
-            ${film.runtime?`<span class="film-chip">${esc(film.runtime)}</span>`:""}
+        <div class="film-hero-content">
+          <div class="film-heading">
+            <div><h1>${esc(title)}</h1></div>
           </div>
-          <h2 class="film-plot-title">Plot</h2>
-          <div class="film-plot">${esc(film.plot||article.summary||"No plot information available yet.")}</div>
+          ${film.genre?`<div class="film-genre-line">${esc(Array.isArray(film.genre)?film.genre.join(" · "):film.genre)}</div>`:""}
+          <div class="film-meta-line">
+            ${year?`<span>${esc(year)}</span>`:""}
+            ${year&&film.runtime?`<span class="film-meta-dot">·</span>`:""}
+            ${film.runtime?`<span>${esc(film.runtime)}</span>`:""}
+            ${(film.certification||film.certificate)?`<span class="film-meta-dot">·</span><span class="film-certification">${esc(film.certification||film.certificate)}</span>`:""}
+          </div>
+          <div class="film-rating-strip" id="filmRatingStrip">
+            ${film.kinora_rating?`<div class="film-rating-item"><span class="film-rating-icon">★</span><span class="film-rating-value">${esc(film.kinora_rating)}</span><span class="film-rating-label">KINORA</span></div>`:""}
+            ${film.imdb_rating?`<div class="film-rating-item"><span class="film-rating-icon">▣</span><span class="film-rating-value">${esc(film.imdb_rating)}</span><span class="film-rating-label">IMDb</span></div>`:""}
+            ${film.rotten_tomatoes?`<div class="film-rating-item"><span class="film-rating-icon">🍅</span><span class="film-rating-value">${esc(film.rotten_tomatoes)}</span><span class="film-rating-label">Rotten Tomatoes</span></div>`:""}
+            ${film.popcorn_rating?`<div class="film-rating-item"><span class="film-rating-icon">🍿</span><span class="film-rating-value">${esc(film.popcorn_rating)}</span><span class="film-rating-label">Audience</span></div>`:""}
+          </div>
+          <div class="film-actions-row">
+            <button class="film-round-action" id="filmWatchlistButton" type="button" aria-label="Add to watchlist" title="Add to watchlist">☷</button>
+            <button class="film-round-action" id="filmBookmarkButton" type="button" aria-label="Save film" title="Save film">♧</button>
+            <button class="film-watched-action" id="filmWatchedButton" type="button"><span>◎</span><span id="filmWatchedLabel">Mark as watched</span><span>⌄</span></button>
+          </div>
+          <div class="film-action-hint" id="filmActionHint">Your watchlist and watched status are saved on this device.</div>
+          <div class="film-plot-wrap">
+            <div class="film-plot" id="filmPlotText">${esc(film.plot||article.summary||"No plot information available yet.")}</div>
+            <button class="film-show-more" id="filmShowMore" type="button" hidden>Show more</button>
+          </div>
         </div>
       </section>
 
@@ -1101,8 +1203,8 @@ button{font:inherit;cursor:pointer}
           <h2>Cast</h2>
           <span class="film-person-role">${cast.length} entries</span>
           <div class="film-section-actions">
-            <button class="film-edit-button" data-edit="cast" type="button">Suggest edit</button>
             <button class="film-see-all-button" data-open-people="cast" type="button">See full cast</button>
+            <button class="film-edit-button" data-edit="cast" type="button">Suggest edit</button>
           </div>
         </div>
         ${renderPeople(cast,"Cast")}
@@ -1113,8 +1215,8 @@ button{font:inherit;cursor:pointer}
           <h2>Crew</h2>
           <span class="film-person-role">${crew.length} entries</span>
           <div class="film-section-actions">
-            <button class="film-edit-button" data-edit="crew" type="button">Suggest edit</button>
             <button class="film-see-all-button" data-open-people="crew" type="button">See full crew</button>
+            <button class="film-edit-button" data-edit="crew" type="button">Suggest edit</button>
           </div>
         </div>
         ${renderPeople(crew,"Crew")}
