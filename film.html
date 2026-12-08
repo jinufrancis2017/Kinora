@@ -283,6 +283,89 @@ button{font:inherit;cursor:pointer}
 .film-error{color:#ff8997}
 .film-footer{color:var(--film-muted);font-size:11px;text-align:center;padding:35px 10px 0}
 
+
+/* Full cast / crew popup */
+.people-modal-backdrop{
+  display:none;position:fixed;inset:0;z-index:50;
+  align-items:center;justify-content:center;padding:18px;
+  background:rgba(0,0,0,.78);backdrop-filter:blur(9px);
+  -webkit-backdrop-filter:blur(9px)
+}
+.people-modal-backdrop.open{display:flex}
+.people-modal{
+  width:min(650px,100%);max-height:min(86vh,850px);
+  display:flex;flex-direction:column;overflow:hidden;
+  background:rgba(17,22,33,.98);
+  border:1px solid var(--film-border);border-radius:18px;
+  box-shadow:0 28px 90px rgba(0,0,0,.58)
+}
+.people-modal-header{
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
+  padding:18px 20px;border-bottom:1px solid var(--film-border);
+  background:rgba(255,255,255,.025);flex-shrink:0
+}
+.people-modal-heading{min-width:0}
+.people-modal-heading h2{font-size:19px;margin:0}
+.people-modal-count{display:block;color:var(--film-muted);font-size:11px;margin-top:5px}
+.people-modal-close{
+  width:36px;height:36px;flex-shrink:0;border-radius:50%;
+  border:1px solid var(--film-border);background:rgba(255,255,255,.055);
+  color:var(--film-text);font-size:23px;line-height:1
+}
+.people-modal-close:hover{border-color:var(--film-accent);color:var(--film-accent)}
+.people-modal-list{
+  overflow-y:auto;overscroll-behavior:contain;padding:12px 15px 18px;
+  display:flex;flex-direction:column;gap:9px
+}
+.people-modal-row{
+  display:flex;align-items:center;gap:14px;min-height:82px;
+  padding:10px;border:1px solid var(--film-border);border-radius:12px;
+  background:linear-gradient(120deg,rgba(255,255,255,.05),rgba(255,255,255,.015))
+}
+.people-modal-photo,.people-modal-placeholder{
+  width:58px;height:68px;flex:0 0 58px;object-fit:cover;
+  border-radius:9px;background:#202633;border:1px solid var(--film-border)
+}
+.people-modal-placeholder{
+  display:grid;place-items:center;color:var(--film-muted);font-size:23px
+}
+.people-modal-details{min-width:0;flex:1}
+.people-modal-name{
+  display:inline-block;color:var(--film-text);font-size:13px;
+  font-weight:700;line-height:1.45;text-decoration:none;overflow-wrap:anywhere
+}
+.people-modal-name:hover{color:var(--film-accent)}
+.people-modal-role{
+  display:block;color:var(--film-muted);font-size:11px;
+  line-height:1.55;margin-top:5px;overflow-wrap:anywhere
+}
+.film-see-all-button{
+  border:1px solid color-mix(in srgb,var(--film-accent) 45%,var(--film-border));
+  background:var(--film-glow);color:var(--film-text);
+  border-radius:9px;padding:8px 11px;font-size:11px;white-space:nowrap;
+  transition:all .2s
+}
+.film-see-all-button:hover{
+  border-color:var(--film-accent);color:var(--film-accent);
+  transform:translateY(-1px)
+}
+.film-section-actions{
+  display:flex;align-items:center;justify-content:flex-end;
+  gap:7px;flex-wrap:wrap;margin-left:auto
+}
+@media(max-width:650px){
+  .people-modal-backdrop{padding:0;align-items:stretch}
+  .people-modal{
+    width:100%;height:100%;max-height:100%;border-radius:0;
+    border:0;padding-top:env(safe-area-inset-top);
+    padding-bottom:env(safe-area-inset-bottom)
+  }
+  .people-modal-header{padding:16px}
+  .people-modal-list{padding:11px 12px 20px}
+  .people-modal-row{gap:12px}
+  .people-modal-photo,.people-modal-placeholder{width:54px;height:64px;flex-basis:54px}
+}
+
 @media(max-width:650px){
   .film-topbar{padding:0 14px}
   .film-brand{font-size:18px}
@@ -315,6 +398,20 @@ button{font:inherit;cursor:pointer}
 
   <footer class="film-footer">KINORA — The Film &amp; Series Encyclopedia</footer>
 </main>
+
+
+<div class="people-modal-backdrop" id="peopleModalBackdrop" aria-hidden="true">
+  <section class="people-modal" role="dialog" aria-modal="true" aria-labelledby="peopleModalTitle">
+    <header class="people-modal-header">
+      <div class="people-modal-heading">
+        <h2 id="peopleModalTitle">Full cast</h2>
+        <span class="people-modal-count" id="peopleModalCount"></span>
+      </div>
+      <button class="people-modal-close" id="closePeopleModal" type="button" aria-label="Close">×</button>
+    </header>
+    <div class="people-modal-list" id="peopleModalList"></div>
+  </section>
+</div>
 
 <div class="film-info-backdrop" id="infoBackdrop">
   <div class="film-info-modal">
@@ -573,6 +670,60 @@ button{font:inherit;cursor:pointer}
         }).join("")}
       </div>
     `;
+  }
+
+
+  function renderPeopleModal(items,type){
+    const isCast=type==="cast";
+    const title=isCast?"Full cast":"Full crew";
+    $("peopleModalTitle").textContent=title;
+    $("peopleModalCount").textContent=items.length+" "+(items.length===1?"entry":"entries");
+    if(!items.length){
+      $("peopleModalList").innerHTML=showEmpty("No "+(isCast?"cast":"crew")+" information available yet.");
+      return;
+    }
+
+    $("peopleModalList").innerHTML=items.map(person=>{
+      const name=person.name||"Unknown";
+      const photo=safeImage(person.person_photo||person.photo_url||"");
+      const personId=person.person_id;
+      const role=isCast
+        ? (person.character||person.role||person.position||"")
+        : (person.position||person.role||"");
+      const nameHTML=personId
+        ? `<a class="people-modal-name" href="person.html?id=${encodeURIComponent(personId)}">${esc(name)}</a>`
+        : `<span class="people-modal-name">${esc(name)}</span>`;
+
+      return `
+        <article class="people-modal-row">
+          ${photo
+            ? `<img class="people-modal-photo" src="${esc(photo)}" alt="${esc(name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;people-modal-placeholder&quot;>👤</div>'">`
+            : `<div class="people-modal-placeholder">👤</div>`}
+          <div class="people-modal-details">
+            ${nameHTML}
+            ${role?`<span class="people-modal-role">${esc(role)}</span>`:""}
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  function openPeopleModal(type){
+    if(!currentFilm) return;
+    const items=type==="cast"?list(currentFilm.cast):list(currentFilm.crew);
+    renderPeopleModal(items,type);
+    const backdrop=$("peopleModalBackdrop");
+    backdrop.classList.add("open");
+    backdrop.setAttribute("aria-hidden","false");
+    document.body.style.overflow="hidden";
+    $("closePeopleModal").focus();
+  }
+
+  function closePeopleModal(){
+    const backdrop=$("peopleModalBackdrop");
+    backdrop.classList.remove("open");
+    backdrop.setAttribute("aria-hidden","true");
+    document.body.style.overflow="";
   }
 
   function dataRows(rows){
@@ -937,7 +1088,10 @@ button{font:inherit;cursor:pointer}
         <div class="film-section-heading">
           <h2>Cast</h2>
           <span class="film-person-role">${cast.length} entries</span>
-          <button class="film-edit-button" data-edit="cast" type="button">Suggest edit</button>
+          <div class="film-section-actions">
+            <button class="film-see-all-button" data-open-people="cast" type="button">See full cast</button>
+            <button class="film-edit-button" data-edit="cast" type="button">Suggest edit</button>
+          </div>
         </div>
         ${renderPeople(cast,"Cast")}
       </section>
@@ -946,7 +1100,10 @@ button{font:inherit;cursor:pointer}
         <div class="film-section-heading">
           <h2>Crew</h2>
           <span class="film-person-role">${crew.length} entries</span>
-          <button class="film-edit-button" data-edit="crew" type="button">Suggest edit</button>
+          <div class="film-section-actions">
+            <button class="film-see-all-button" data-open-people="crew" type="button">See full crew</button>
+            <button class="film-edit-button" data-edit="crew" type="button">Suggest edit</button>
+          </div>
         </div>
         ${renderPeople(crew,"Crew")}
       </section>
@@ -1039,6 +1196,12 @@ button{font:inherit;cursor:pointer}
       });
     });
 
+    document.querySelectorAll("[data-open-people]").forEach(button=>{
+      button.addEventListener("click",()=>{
+        openPeopleModal(button.dataset.openPeople);
+      });
+    });
+
     document.querySelectorAll(".film-tab").forEach(button=>{
       button.addEventListener("click",()=>{
         switchTab(button.dataset.tab);
@@ -1066,6 +1229,18 @@ button{font:inherit;cursor:pointer}
       $("infoBackdrop").classList.add("open");
     });
   }
+
+  $("closePeopleModal").addEventListener("click",closePeopleModal);
+
+  $("peopleModalBackdrop").addEventListener("click",event=>{
+    if(event.target===$("peopleModalBackdrop")) closePeopleModal();
+  });
+
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape" && $("peopleModalBackdrop").classList.contains("open")){
+      closePeopleModal();
+    }
+  });
 
   $("closeInfo").addEventListener("click",()=>{
     $("infoBackdrop").classList.remove("open");
